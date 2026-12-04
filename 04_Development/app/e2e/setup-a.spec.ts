@@ -69,6 +69,8 @@ test("the production build exposes an installable offline PWA shell", async ({
   const manifestResponse = await page.request.get("./manifest.webmanifest");
   expect(manifestResponse.ok()).toBe(true);
   const manifest = await manifestResponse.json();
+  expect(manifest.start_url).toBe("./?prototype&skipIntro");
+  expect(manifest.display).toBe("standalone");
   expect(manifest.name).toBe("Refrigerator Inventory");
   expect(manifest.icons).toEqual(
     expect.arrayContaining([

@@ -1,7 +1,7 @@
 {
   "name": "Refrigerator Inventory",
   "short_name": "My Fridge",
-  "start_url": "./",
+  "start_url": "./?prototype&skipIntro",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
