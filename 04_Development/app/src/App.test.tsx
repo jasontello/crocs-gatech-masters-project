@@ -11,6 +11,8 @@ describe("unified camera grocery flow", () => {
     render(<App skipIntro />);
 
     await user.click(screen.getByRole("button", { name: "Scan groceries" }));
+    if (!screen.getByText("Try a prototype detection").closest("details")?.open)
+      await user.click(screen.getByText("Try a prototype detection"));
     await user.click(screen.getByRole("button", { name: "Open camera scanner" }));
     expect(screen.getByRole("heading", { name: "Enable camera access" })).toBeInTheDocument();
     expect(screen.queryByRole("dialog", { name: "Camera scanner" })).not.toBeInTheDocument();
@@ -25,7 +27,7 @@ describe("unified camera grocery flow", () => {
 
     await user.click(screen.getByRole("button", { name: "Yes, add it" }));
 
-    expect(screen.getByText("1 added")).toBeInTheDocument();
+    expect(screen.getByText("1 grocery")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Open camera scanner" })).toBeEnabled();
 
     await user.click(screen.getByRole("button", { name: "Finish" }));
@@ -58,6 +60,8 @@ describe("unified camera grocery flow", () => {
     render(<App skipIntro />);
 
     await user.click(screen.getByRole("button", { name: "Scan groceries" }));
+    if (!screen.getByText("Try a prototype detection").closest("details")?.open)
+      await user.click(screen.getByText("Try a prototype detection"));
     await user.click(screen.getByRole("button", { name: "Open camera scanner" }));
     await user.click(screen.getByRole("button", { name: "Not now" }));
 
@@ -112,6 +116,8 @@ describe("unified camera grocery flow", () => {
 
     await user.click(screen.getByRole("button", { name: "Scan groceries" }));
     for (let index = 0; index < 3; index += 1) {
+      if (!screen.getByText("Try a prototype detection").closest("details")?.open)
+        await user.click(screen.getByText("Try a prototype detection"));
       await user.click(screen.getByRole("button", { name: "Open camera scanner" }));
       if (index === 0) {
         await user.click(screen.getByRole("button", { name: "Enable camera" }));
@@ -136,6 +142,8 @@ describe("unified camera grocery flow", () => {
     render(<App skipIntro />);
 
     await user.click(screen.getByRole("button", { name: "Scan groceries" }));
+    if (!screen.getByText("Try a prototype detection").closest("details")?.open)
+      await user.click(screen.getByText("Try a prototype detection"));
     await user.click(screen.getByRole("button", { name: "Open camera scanner" }));
     await user.click(screen.getByRole("button", { name: "Enable camera" }));
     await user.click(screen.getByRole("button", { name: "Try unpackaged food demo" }));
@@ -154,7 +162,7 @@ describe("unified camera grocery flow", () => {
     expect(screen.getByText("Source: FoodSafety.gov Cold Food Storage Chart")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Add to current batch" }));
 
-    expect(screen.getByText("1 added")).toBeInTheDocument();
+    expect(screen.getByText("1 grocery")).toBeInTheDocument();
     expect(screen.getByText("Leftover Tuna")).toBeInTheDocument();
     expect(screen.getByText(/added from photo/i)).toBeInTheDocument();
   });
@@ -178,7 +186,7 @@ describe("unified camera grocery flow", () => {
     await user.click(screen.getByRole("button", { name: "Confirm date and add to batch" }));
 
     expect(screen.getByText("Salsa Verde")).toBeInTheDocument();
-    expect(screen.getByText("1 added")).toBeInTheDocument();
+    expect(screen.getByText("1 grocery")).toBeInTheDocument();
   });
 
   it("lets the user review an uploaded photo before analysis", async () => {
