@@ -3106,3 +3106,64 @@ a:focus-visible {
   .fridge-picker { padding: 16px 20px 0; }
   .fridge-picker-row label { width: 100%; }
 }
+
+.home-screen .scan-groceries-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.fridge-row-arrow { display: none; }
+@media (min-width: 960px) {
+  .home-screen { grid-auto-flow: row dense; }
+}
+@media (max-width: 959px) {
+  .home-screen .screen-header {
+    display: flex;
+    align-items: center;
+    min-height: 108px;
+  }
+  .home-screen .screen-header-copy { width: calc(100% - 84px); padding: 0; }
+  .home-screen .screen-header h1 { font-size: clamp(2rem, 9vw, 2.75rem); }
+  .home-screen .title-line { display: inline; }
+  .home-screen .screen-header p { max-width: 26ch; line-height: 1.4; }
+  .home-hero-fruit { top: 0; right: -12px; width: 104px; height: 100px; }
+  .home-screen .home-summary {
+    min-height: 66px;
+    padding: 8px 16px;
+    background: #eef2e9;
+    border: 0;
+    border-radius: 12px;
+  }
+  .home-screen .home-summary p { padding: 0; background: transparent; }
+  .home-screen .home-summary strong { font-size: 1.55rem; }
+  .home-screen .scan-groceries-button {
+    min-height: 48px;
+    margin: 12px 0 4px;
+    background: #275542;
+    color: white;
+    border: 0;
+    border-radius: 12px;
+  }
+  .home-screen .priority-item { grid-template-columns: 58px minmax(0,1fr) 20px; min-height: 72px; }
+  .home-screen .priority-item .product-thumb { width: 56px; height: 54px; }
+  .home-screen .priority-copy { border: 0; padding: 4px; }
+  .home-screen .recent-section { min-height: 96px; }
+  .home-screen .recent-list { flex-wrap: wrap; }
+  .home-screen .recent-list button { min-height: 44px; }
+  .home-screen .project-context { margin-top: 14px; }
+  .inventory-screen .fridge-list { gap: 0; }
+  .inventory-screen .urgency-group .fridge-item {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .inventory-screen .fridge-item-main {
+    display: grid;
+    grid-template-columns: 44px minmax(0,1fr) 18px;
+    padding: 10px 2px;
+  }
+  .inventory-screen .fridge-row-arrow { display: block; color: var(--muted); }
+  .inventory-screen .fridge-item-copy strong { white-space: normal; overflow-wrap: anywhere; }
+  .inventory-screen .remaining-time { font-weight: 550; }
+}

@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { BottomNavigation } from "../../components/BottomNavigation";
 import { FoodIcon } from "../../components/FoodIcon";
@@ -71,10 +72,13 @@ export function InventoryScreen({
     );
   }, [items, query]);
 
-  const groupedItems = groupOrder.map((group) => ({
-    group,
-    items: filteredItems.filter((item) => getGroup(item) === group),
-  }));
+  const groupedItems = groupOrder.map((group) => {
+    const members = filteredItems.filter((item) => getGroup(item) === group);
+    if (group !== "Date needs confirmation") {
+      members.sort((a, b) => (a.expiresAt ?? "").localeCompare(b.expiresAt ?? ""));
+    }
+    return { group, items: members };
+  });
 
   return (
     <ScreenLayout
@@ -146,6 +150,7 @@ export function InventoryScreen({
                                   {dateSource(item)}
                                 </small>
                               </span>
+                              <ChevronRight className="fridge-row-arrow" size={17} aria-hidden="true" />
                             </button>
                           </article>
                         );

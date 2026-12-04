@@ -62,3 +62,18 @@
 .account-bar [role="alert"] {
   color: #9c2525;
 }
+
+@media (max-width: 959px) {
+  .browser-storage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 12px;
+    padding: 4px 20px;
+    background: var(--surface);
+    border-color: var(--line);
+  }
+  .browser-storage > p { margin: 0; font-size: 0.8rem; }
+  .browser-storage > button { background: transparent; border: 0; text-decoration: underline; }
+  .browser-storage .account-form { grid-column: 1 / -1; margin: 12px 0; }
+}

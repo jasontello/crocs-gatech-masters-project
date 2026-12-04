@@ -233,12 +233,12 @@ export default function AccountApp({ skipIntro }: { skipIntro: boolean }) {
   if (user) return <AccountInventory key={user.id} user={user} />;
   return (
     <>
-      <section className="account-bar" aria-label="Account storage">
+      <section className="account-bar browser-storage" aria-label="Account storage">
         <p>
           <strong>Browser inventory</strong> · Saved on this browser only.
         </p>
-        <button type="button" onClick={() => setShowLogin(!showLogin)}>
-          {showLogin ? "Close sign in" : "Sign in to save across devices"}
+        <button type="button" aria-expanded={showLogin} aria-label={showLogin ? "Close sign in" : "Sign in to save across devices"} onClick={() => setShowLogin(!showLogin)}>
+          {showLogin ? "Close sign in" : "Sign in"}
         </button>
         {showLogin && (
           <form

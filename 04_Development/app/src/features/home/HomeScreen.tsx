@@ -1,7 +1,7 @@
 import { BottomNavigation } from "../../components/BottomNavigation";
 import { FoodIcon } from "../../components/FoodIcon";
 import { ScreenLayout } from "../../components/ScreenLayout";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ScanBarcode } from "lucide-react";
 import type { InventoryItem } from "../../types/inventory";
 import { getExpirationSummary, isExpiringSoon } from "../inventory/expiration";
 
@@ -57,13 +57,17 @@ export function HomeScreen({
         />
       )}
     >
-      <p className="project-context">Refrigerator Inventory<br />Research demo with sample groceries and simulated recognition.</p>
+
       {notice ? <div className="notice" role="status">{notice}</div> : null}
 
       <section className="home-summary" aria-label="Refrigerator summary">
         <p><strong>{items.length}</strong> <span>Items tracked</span></p>
         <p><strong>{expiringCount}</strong> <span>Use soon</span></p>
       </section>
+
+      <button className="primary-button scan-groceries-button" type="button" onClick={onScan}>
+        <ScanBarcode size={20} aria-hidden="true" /> Scan groceries
+      </button>
 
       <section className="priority-section" aria-labelledby="use-first-heading">
         <div className="section-heading-row">
@@ -95,9 +99,6 @@ export function HomeScreen({
         )}
       </section>
 
-      <button className="primary-button scan-groceries-button" type="button" onClick={onScan}>
-        Scan groceries
-      </button>
 
       <section className="recent-section" aria-labelledby="recent-heading">
         <h2 id="recent-heading">Recently added</h2>
@@ -118,6 +119,8 @@ export function HomeScreen({
           aria-hidden="true"
         />
       </section>
+
+      <p className="project-context">Refrigerator Inventory<br />Research demo with sample groceries and simulated recognition.</p>
 
       <BottomNavigation
         activeSection="home"
