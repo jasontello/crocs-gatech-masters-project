@@ -10,6 +10,7 @@ test("barcode lookup recovers from errors and accepts a corrected product", asyn
     .click();
   const barcode = page.getByLabel("Package barcode");
   const lookup = page.getByRole("button", { name: "Look up product" });
+  await page.getByRole("button", { name: "Type barcode number" }).click();
   await barcode.fill("123");
   await lookup.click();
   await expect(

@@ -4,7 +4,7 @@ import { BottomNavigation } from "../../components/BottomNavigation";
 import { ScreenLayout } from "../../components/ScreenLayout";
 import { FoodIcon } from "../../components/FoodIcon";
 import type { InventoryItem, ItemInput } from "../../types/inventory";
-import { Camera, Check, Maximize2, PenLine, ScanLine, X } from "lucide-react";
+import { Camera, Check, PenLine, ScanLine, X } from "lucide-react";
 
 interface ScannerSessionScreenProps {
   batch: InventoryItem[];
@@ -217,20 +217,8 @@ export function ScannerSessionScreen({
     <ScreenLayout
       className="scanner-screen"
       title="Scan groceries"
-      intro="One camera finds food, barcodes, and printed dates. Confirm each match before it is added."
+      intro="Scan a package, then review the item before adding it."
     >
-      <div className="scanner-session-bar">
-        <strong>{batch.length} added</strong>
-        <button
-          className="text-button small-text-button"
-          type="button"
-          disabled={!batch.length || Boolean(pending)}
-          onClick={onFinish}
-        >
-          Finish
-        </button>
-      </div>
-
       {statusMessage ? (
         <div className="notice" role="status">
           {statusMessage}
@@ -239,55 +227,10 @@ export function ScannerSessionScreen({
 
       <div className="scanner-workspace">
         <div className="scanner-main">
-          <div className="intake-methods" aria-label="Add grocery with">
-            <button
-              className="intake-method intake-method-active"
-              type="button"
-              aria-current="true"
-            >
-              <Camera aria-hidden="true" />
-              Camera
-            </button>
-            <button
-              className="intake-method"
-              type="button"
-              aria-label="Enter an item manually"
-              onClick={() => onManual()}
-            >
-              <PenLine aria-hidden="true" />
-              Manual
-            </button>
-          </div>
-
           <BarcodeLookup onMatch={onManual} />
-
-          <button className="secondary-button" type="button" onClick={() => onManual()}>
-            Add from a real photo
-          </button>
-
-          <button
-            className="unified-camera-preview"
-            type="button"
-            aria-label="Open camera scanner"
-            onClick={() => requestCamera("barcode")}
-            disabled={Boolean(pending)}
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}assets/editorial/whole-milk.webp`}
-              alt=""
-              aria-hidden="true"
-            />
-            <div className="camera-preview-status">
-              <ScanLine aria-hidden="true" />
-              <div>
-                <strong>{pending ? "Product found" : "Camera ready"}</strong>
-                <span>Searching for food, barcodes, and printed dates</span>
-              </div>
-            </div>
-            <span className="camera-expand-label">
-              <Maximize2 aria-hidden="true" />
-              Open camera
-            </span>
+          <button className="secondary-button manual-entry" type="button"
+            aria-label="Enter an item manually" onClick={() => onManual()}>
+            <PenLine size={18} aria-hidden="true" /> Enter an item manually
           </button>
 
           <details className="prototype-controls unified-camera-controls">
@@ -297,6 +240,10 @@ export function ScannerSessionScreen({
               automatically.
             </p>
             <div className="prototype-scenario-list">
+              <button className="secondary-button" type="button"
+                aria-label="Open camera scanner" onClick={() => requestCamera("barcode")}>
+                <Camera size={18} aria-hidden="true" /> Simulate a package scan
+              </button>
               <button
                 className="secondary-button"
                 type="button"
@@ -345,6 +292,11 @@ export function ScannerSessionScreen({
             </div>
           ) : (
             <p className="plain-empty">Scanned groceries will appear here.</p>
+          )}
+          {batch.length > 0 && (
+            <button className="primary-button" type="button" onClick={onFinish} disabled={Boolean(pending)}>
+              Finish
+            </button>
           )}
         </section>
       </div>

@@ -27,6 +27,7 @@ test("laptop layout exposes a desktop workspace and preserves the inventory flow
   await expect(navigation).toBeVisible();
 
   await navigation.getByRole("button", { name: "Scan groceries" }).click();
+  await page.getByText("Try a prototype detection").click();
   await page.getByRole("button", { name: "Open camera scanner" }).click();
   await page.getByRole("button", { name: "Enable camera" }).click();
   const cameraDialog = page.getByRole("dialog", { name: "Camera scanner" });

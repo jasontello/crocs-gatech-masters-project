@@ -999,34 +999,11 @@ textarea:focus-visible {
   background: #fff0ee;
 }
 
-.food-icon-milk {
-  border-color: #abcde9;
-  color: #27679d;
-  background: #eef7ff;
-}
-
-.food-icon-yogurt {
-  border-color: #cdb9e9;
-  color: #70469a;
-  background: #f6f0ff;
-}
-
-.food-icon-egg {
-  border-color: #e7cf80;
-  color: #806000;
-  background: #fff9df;
-}
-
-.food-icon-produce {
-  border-color: #a8d4b7;
-  color: #2c7045;
-  background: #eef9f1;
-}
-
-.food-icon-prepared {
-  border-color: #e4bd91;
-  color: #8b541b;
-  background: #fff5e9;
+.food-icon-milk, .food-icon-yogurt, .food-icon-egg,
+.food-icon-produce, .food-icon-prepared {
+  border-color: #c6d7ca;
+  color: #275542;
+  background: #edf3ec;
 }
 
 .food-icon-other {
@@ -3167,3 +3144,19 @@ a:focus-visible {
   .inventory-screen .fridge-item-copy strong { white-space: normal; overflow-wrap: anywhere; }
   .inventory-screen .remaining-time { font-weight: 550; }
 }
+
+.barcode-card { gap: 12px; }
+.barcode-card .barcode-capture {
+  min-height: 152px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 7px; background: #275542; border-radius: 18px;
+  text-align: center; color: white; cursor: pointer;
+}
+.barcode-capture strong { font-size: 1.15rem; }
+.barcode-capture span { font-size: .875rem; font-weight: 400; }
+.barcode-card .field-group:focus-within .barcode-capture { outline: 3px solid var(--ink); outline-offset: 3px; }
+.barcode-card > span { color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.barcode-card > span:empty { display: none; }
+.barcode-card a { color: #275542; }
+.barcode-card .text-button { min-height: 44px; }
+.manual-entry { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.scanner-screen .batch-queue .primary-button { background: #275542; color: white; }

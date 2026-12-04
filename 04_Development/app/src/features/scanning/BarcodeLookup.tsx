@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ScanBarcode } from "lucide-react";
 import type { ItemInput } from "../../types/inventory";
 
 export function BarcodeLookup({
@@ -10,6 +11,7 @@ export function BarcodeLookup({
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [reading, setReading] = useState(false);
+  const [digitsOpen, setDigitsOpen] = useState(false);
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
 
@@ -19,9 +21,11 @@ export function BarcodeLookup({
     setMessage("Reading barcode…");
     try {
       const { readPackageBarcode } = await import("./readPackageBarcode");
+      setDigitsOpen(true);
       setCode(await readPackageBarcode(file));
       setMessage("Barcode found. Check the digits and select Look up product.");
     } catch {
+      setDigitsOpen(true);
       setMessage(
         "Could not read the barcode. Try a clear photo with the bars upright, or type the digits below.",
       );
@@ -74,11 +78,17 @@ export function BarcodeLookup({
   }
 
   return (
-    <form className="form-stack" onSubmit={lookup}>
+    <form className="form-stack barcode-card" onSubmit={lookup}>
       <div className="field-group">
-        <label htmlFor="barcode-photo">Scan a barcode photo</label>
+        <label className="barcode-capture" htmlFor="barcode-photo">
+          <ScanBarcode size={48} strokeWidth={1.5} aria-hidden="true" />
+          <strong>{reading ? "Reading barcode…" : "Scan package barcode"}</strong>
+          <span>Photograph the bars on the package</span>
+        </label>
         <input
           id="barcode-photo"
+          className="visually-hidden"
+          aria-label="Scan a barcode photo"
           type="file"
           accept="image/*"
           capture="environment"
@@ -89,8 +99,13 @@ export function BarcodeLookup({
             if (file) void scanPhoto(file);
           }}
         />
-        <small>Photograph the whole barcode with the bars upright.</small>
+
       </div>
+      <button className="text-button" type="button" aria-expanded={digitsOpen}
+        onClick={() => setDigitsOpen(!digitsOpen)}>
+        {digitsOpen ? "Hide barcode number" : "Type barcode number"}
+      </button>
+      {digitsOpen && <>
       <div className="field-group">
         <label htmlFor="package-barcode">Package barcode</label>
         <input
@@ -107,6 +122,7 @@ export function BarcodeLookup({
       <button className="secondary-button" disabled={loading || reading}>
         Look up product
       </button>
+      </>}
       <span>
         Your photo stays on this device. Look up product sends the barcode digits to{" "}
         <a href="https://world.openfoodfacts.org/">Open Food Facts</a>

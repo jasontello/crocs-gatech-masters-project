@@ -11,7 +11,7 @@ for (const width of [390, 1440]) {
       .getByRole("main")
       .getByRole("button", { name: "Scan groceries", exact: true })
       .click();
-    await page.getByRole("button", { name: "Add from a real photo" }).click();
+    await page.getByRole("button", { name: "Enter an item manually" }).click();
     const input = page.getByLabel("Choose grocery photo");
     await input.setInputFiles({
       name: "invalid.txt",
