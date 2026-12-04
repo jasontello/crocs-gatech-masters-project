@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import AccountApp from "./AccountApp";
@@ -8,6 +8,7 @@ import {
 } from "../../services/cloudInventory";
 import { inventoryStorageKey } from "../../services/inventoryRepository";
 const state = vi.hoisted(() => ({
+  delaySession: false,
   user: { id: "account-a", email: "test@example.test" },
 }));
 vi.mock("../../services/cloudInventory", async (importOriginal) => {
@@ -22,7 +23,7 @@ vi.mock("../../services/cloudInventory", async (importOriginal) => {
         onAuthStateChange: (
           callback: (event: string, session: unknown) => void,
         ) => {
-          callback("INITIAL_SESSION", { user: state.user });
+          if (!state.delaySession) callback("INITIAL_SESSION", { user: state.user });
           return { data: { subscription: { unsubscribe: vi.fn() } } };
         },
       },
@@ -37,6 +38,7 @@ const snapshot = {
   },
 };
 beforeEach(() => {
+  state.delaySession = false;
   vi.clearAllMocks();
   localStorage.clear();
   vi.mocked(loadCloudInventory).mockResolvedValue({ snapshot, revision: 0 });
@@ -97,4 +99,19 @@ it("preserves the draft and reports a save failure", async () => {
   );
   expect(await screen.findByRole("alert")).toHaveTextContent("Another session");
   expect(screen.getByRole("button", { name: "Save to account" })).toBeEnabled();
+});
+
+it("opens browser inventory if the account check never completes", async () => {
+  state.delaySession = true;
+  vi.useFakeTimers();
+  try {
+    render(<AccountApp skipIntro />);
+    expect(screen.getByText("Checking account…")).toBeVisible();
+    await act(() => vi.advanceTimersByTimeAsync(4000));
+    expect(screen.getByRole("heading", { name: "Your fridge" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Check account again" })).toBeVisible();
+    expect(loadCloudInventory).not.toHaveBeenCalled();
+  } finally {
+    vi.useRealTimers();
+  }
 });

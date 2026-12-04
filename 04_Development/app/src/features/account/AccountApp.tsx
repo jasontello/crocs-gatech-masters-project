@@ -183,19 +183,31 @@ function AccountInventory({ user }: { user: User }) {
 
 export default function AccountApp({ skipIntro }: { skipIntro: boolean }) {
   const [user, setUser] = useState<User | null>();
+  const [browserOnly, setBrowserOnly] = useState(
+    () => new URLSearchParams(window.location.search).has("browserOnly"),
+  );
   const [showLogin, setShowLogin] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
+    if (browserOnly) return;
+    let active = true;
+    const timeout = window.setTimeout(() => setBrowserOnly(true), 4000);
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) =>
-      setUser(session?.user ?? null),
-    );
-    return () => subscription.unsubscribe();
-  }, []);
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
+      window.clearTimeout(timeout);
+      setUser(session?.user ?? null);
+    });
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      subscription.unsubscribe();
+    };
+  }, [browserOnly]);
   async function authenticate(create: boolean) {
     setBusy(true);
     setMessage("");
@@ -224,11 +236,24 @@ export default function AccountApp({ skipIntro }: { skipIntro: boolean }) {
       setBusy(false);
     }
   }
+  if (browserOnly)
+    return (
+      <>
+        <section className="account-bar browser-storage" aria-label="Account storage">
+          <p><strong>Browser inventory</strong> · Saved on this browser only.</p>
+          <a href="?prototype">Check account again</a>
+        </section>
+        <App skipIntro />
+      </>
+    );
   if (user === undefined)
     return (
-      <p className="account-bar" role="status">
-        Checking account…
-      </p>
+      <section className="account-bar" aria-label="Account storage">
+        <p role="status">Checking account…</p>
+        <button type="button" onClick={() => setBrowserOnly(true)}>
+          Use browser inventory
+        </button>
+      </section>
     );
   if (user) return <AccountInventory key={user.id} user={user} />;
   return (
