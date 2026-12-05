@@ -1,8 +1,10 @@
+import { useTestAccount } from "./fixtures/account";
 import { expect, test } from "@playwright/test";
 
 test("barcode lookup recovers from errors and accepts a corrected product", async ({
   page,
 }) => {
+  await useTestAccount(page);
   await page.goto("./?prototype&skipIntro");
   await page
     .getByRole("main")
@@ -45,6 +47,7 @@ test("barcode lookup recovers from errors and accepts a corrected product", asyn
 test("reads a barcode image after an unreadable photo and sends the decoded digits to lookup", async ({
   page,
 }) => {
+  await useTestAccount(page);
   await page.goto("./?prototype&skipIntro");
   await page
     .getByRole("main")

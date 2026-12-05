@@ -1,9 +1,11 @@
+import { useTestAccount } from "./fixtures/account";
 import { expect, test } from "@playwright/test";
 for (const width of [390, 1440]) {
   test(`multiple fridges preserve legacy items and assignments at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
+    await useTestAccount(page, true);
     await page.goto("./?prototype&skipIntro");
     await page.evaluate(() => {
       localStorage.setItem(
@@ -24,7 +26,9 @@ for (const width of [390, 1440]) {
       );
       localStorage.removeItem("crocs-fridges-v1");
     });
-    await page.reload();
+    await page.getByText("Account options", {exact:true}).click();
+    page.once("dialog", dialog => dialog.accept());
+    await page.getByRole("button", {name:"Import browser inventory"}).click();
     await page.getByRole("button", { name: "My Fridge", exact: true }).click();
     await expect(
       page.getByRole("button", { name: /Legacy apples/ }),
@@ -79,6 +83,8 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByRole("button", { name: /Legacy apples/ }),
     ).toBeVisible();
+    await page.getByRole("button", {name:"Save to account"}).click();
+    await expect(page.getByText(/Saved to your account/)).toBeVisible();
     await page.reload();
     await expect(
       page.getByLabel("Current fridge").locator("option:checked"),

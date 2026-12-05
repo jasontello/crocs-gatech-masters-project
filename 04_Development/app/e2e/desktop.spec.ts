@@ -1,7 +1,9 @@
+import { useTestAccount } from "./fixtures/account";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("laptop layout exposes a desktop workspace and preserves the inventory flow", async ({ page }) => {
+  await useTestAccount(page);
   await page.goto("./?prototype&skipIntro");
 
   const navigation = page.getByRole("navigation", { name: "Desktop primary navigation" });
@@ -39,6 +41,7 @@ test("laptop layout exposes a desktop workspace and preserves the inventory flow
 });
 
 test("desktop home and scanner have no serious accessibility violations", async ({ page }) => {
+  await useTestAccount(page);
   await page.goto("./?prototype&skipIntro");
   const navigation = page.getByRole("navigation", { name: "Desktop primary navigation" });
 

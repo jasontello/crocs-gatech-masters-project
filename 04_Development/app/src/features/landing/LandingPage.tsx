@@ -209,14 +209,14 @@ export function LandingPage() {
                 <h3>Maintain refrigerator inventory</h3>
                 <p>
                   View items and date urgency, edit details, and mark food used or discarded.
-                  Browser mode saves inventory on this device. The account storage pilot adds explicit cloud saves.
+                  Select Save to account to keep your changes across devices.
                 </p>
               </li>
               <li>
                 <h3>Account storage pilot</h3>
                 <p>
-                  The project owner can sign in, save inventory to Supabase, and refresh it on another device.
-                  Public account registration and live synchronization are not yet available.
+                  Sign in with a fridge account to open your inventory.
+                  Use Save to account after editing and refresh to load those changes on another device.
                 </p>
               </li>
             </ol>
@@ -251,7 +251,7 @@ export function LandingPage() {
           <section className="landing-section landing-section-split" aria-labelledby="privacy-heading">
             <h2 id="privacy-heading">Privacy and security</h2>
             <div className="landing-copy">
-              <p>Try the sample fridge without signing in. Groceries you add in browser mode stay in this browser profile. Anyone using the same profile can see them. Clearing this site's browser data removes the local inventory.</p>
+              <p>A fridge account is required. If you used the earlier browser inventory, you can import those groceries into an empty account and review them before saving.</p>
               <p>Your barcode photo stays on your device. When you select Look up product, Open Food Facts receives the barcode digits and can see your device's internet address. You can enter the product name manually to skip the lookup.</p>
               <p>In the account pilot, Supabase handles sign-in. Save to account sends your fridge names and grocery records to Supabase. Database access rules limit each signed-in user to their own inventory. Sign out after using a shared device.</p>
             </div>

@@ -193,7 +193,6 @@ export function InventoryScreen({
           <button className="primary-button" type="button" onClick={onScan}>
             Add groceries
           </button>
-          <small>Changes to this inventory stay on this device.</small>
         </aside>
       </div>
 

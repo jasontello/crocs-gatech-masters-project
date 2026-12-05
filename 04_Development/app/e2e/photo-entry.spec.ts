@@ -1,3 +1,4 @@
+import { useTestAccount } from "./fixtures/account";
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 
@@ -6,6 +7,7 @@ for (const width of [390, 1440]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
+    await useTestAccount(page);
     await page.goto("./?prototype&skipIntro");
     await page
       .getByRole("main")
@@ -60,6 +62,8 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByRole("button", { name: /R08 photo apples/ }),
     ).toBeVisible();
+    await page.getByRole("button", {name:"Save to account"}).click();
+    await expect(page.getByText(/Saved to your account/)).toBeVisible();
     await page.reload();
     await page.getByRole("button", { name: "My Fridge", exact: true }).click();
     await expect(

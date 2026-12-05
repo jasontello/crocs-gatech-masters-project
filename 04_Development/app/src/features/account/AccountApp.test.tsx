@@ -46,7 +46,7 @@ beforeEach(() => {
 });
 it("loads an empty account without copying sample groceries or replacing browser data", async () => {
   localStorage.setItem(inventoryStorageKey, '[{"id":"local-only"}]');
-  render(<AccountApp skipIntro />);
+  render(<AccountApp />);
   await screen.findByRole("button", { name: "Save to account" });
   await waitFor(() =>
     expect(
@@ -67,7 +67,7 @@ it("fails closed if account loading fails and allows retry", async () => {
   vi.mocked(loadCloudInventory).mockRejectedValueOnce(
     new Error("Network unavailable"),
   );
-  render(<AccountApp skipIntro />);
+  render(<AccountApp />);
   await screen.findByRole("alert");
   expect(
     screen.getByRole("button", { name: "Save to account" }),
@@ -75,6 +75,7 @@ it("fails closed if account loading fails and allows retry", async () => {
   expect(
     screen.queryByRole("heading", { name: "My Fridge" }),
   ).not.toBeInTheDocument();
+  await userEvent.click(screen.getByText("Account options"));
   await userEvent.click(
     screen.getByRole("button", { name: "Refresh from account" }),
   );
@@ -88,7 +89,7 @@ it("preserves the draft and reports a save failure", async () => {
   vi.mocked(saveCloudInventory).mockRejectedValue(
     new Error("Another session saved changes."),
   );
-  render(<AccountApp skipIntro />);
+  render(<AccountApp />);
   await waitFor(() =>
     expect(
       screen.getByRole("button", { name: "Save to account" }),
@@ -101,15 +102,15 @@ it("preserves the draft and reports a save failure", async () => {
   expect(screen.getByRole("button", { name: "Save to account" })).toBeEnabled();
 });
 
-it("opens browser inventory if the account check never completes", async () => {
+it("requires sign-in if the account check never completes", async () => {
   state.delaySession = true;
   vi.useFakeTimers();
   try {
-    render(<AccountApp skipIntro />);
+    render(<AccountApp />);
     expect(screen.getByText("Checking account…")).toBeVisible();
     await act(() => vi.advanceTimersByTimeAsync(4000));
-    expect(screen.getByRole("heading", { name: "Your fridge" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Check account again" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Your fridge" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Sign in" })).toBeVisible();
     expect(loadCloudInventory).not.toHaveBeenCalled();
   } finally {
     vi.useRealTimers();

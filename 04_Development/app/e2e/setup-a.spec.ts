@@ -1,3 +1,4 @@
+import { useTestAccount } from "./fixtures/account";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -29,6 +30,7 @@ test("landing page introduces the research project and has no serious accessibil
 });
 
 test("landing page launches the existing prototype", async ({ page }) => {
+  await useTestAccount(page);
   await page.goto("./");
   await page.getByRole("link", { name: "Launch Prototype" }).first().click();
 
@@ -41,6 +43,7 @@ test("landing page launches the existing prototype", async ({ page }) => {
 test("prototype homepage works at a mobile viewport and has no serious accessibility violations", async ({
   page,
 }) => {
+  await useTestAccount(page);
   await page.goto("./?prototype&skipIntro");
 
   await expect(page.getByRole("heading", { name: "Your fridge" })).toBeVisible();
@@ -92,7 +95,7 @@ test("the production build exposes an installable offline PWA shell", async ({
   await page.reload();
   await expect(page.getByRole("heading", { name: "Refrigerator Inventory", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Launch Prototype" }).first().click();
-  await expect(page.getByRole("heading", { name: "Your fridge" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in to My Fridge" })).toBeVisible();
   await context.setOffline(false);
 });
 
@@ -102,6 +105,7 @@ test("landing page and prototype remain usable in landscape", async ({ page }) =
 
   await expect(page.getByRole("heading", { name: "Refrigerator Inventory", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Launch Prototype" }).first()).toBeVisible();
+  await useTestAccount(page);
   await page.goto("./?prototype&skipIntro");
 
   await expect(page.getByRole("heading", { name: "Your fridge" })).toBeVisible();

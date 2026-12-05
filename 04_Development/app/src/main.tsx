@@ -10,7 +10,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {params.has("prototype") ? (
       <Suspense fallback={<p>Loading prototype…</p>}>
-        <AccountApp skipIntro={params.has("skipIntro")} />
+        <AccountApp />
       </Suspense>
     ) : (
       <LandingPage />

@@ -36,9 +36,7 @@ function AccountInventory({ user }: { user: User }) {
         if (!active) return;
         setLoaded({ ...result, version: retry });
         setDraft(result.snapshot);
-        setMessage(
-          "Account inventory loaded. Save changes before opening another device.",
-        );
+        setMessage("Account inventory loaded.");
         setError("");
       })
       .catch((e: Error) => {
@@ -131,12 +129,8 @@ function AccountInventory({ user }: { user: User }) {
   return (
     <>
       <section className="account-bar" aria-label="Account storage">
-        <p>
-          <strong>Account inventory</strong> · {user.email}
-        </p>
-        <p role="status">{dirty ? "You have unsaved changes." : message}</p>
-        {error && <p role="alert">{error}</p>}
-        <div className="account-actions">
+        <div className="account-toolbar">
+          <span role="status">{dirty ? "Unsaved changes" : message}</span>
           <button
             type="button"
             onClick={save}
@@ -144,28 +138,35 @@ function AccountInventory({ user }: { user: User }) {
           >
             {busy ? "Saving…" : "Save to account"}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setImportSnapshot(undefined);
-              refresh();
-            }}
-            disabled={busy}
-          >
-            Refresh from account
-          </button>
-          {loaded &&
-            !loaded.snapshot.items.length &&
-            loaded.revision === 0 &&
-            !dirty && (
-              <button type="button" onClick={importLocal}>
-                Import browser inventory
-              </button>
-            )}
-          <button type="button" onClick={signOut} disabled={busy}>
-            Sign out
-          </button>
         </div>
+        {error && <p role="alert">{error}</p>}
+        <details className="account-options">
+          <summary>Account options</summary>
+          <p>{user.email}</p>
+          <div className="account-actions">
+            <button
+              type="button"
+              onClick={() => {
+                setImportSnapshot(undefined);
+                refresh();
+              }}
+              disabled={busy}
+            >
+              Refresh from account
+            </button>
+            {loaded &&
+              !loaded.snapshot.items.length &&
+              loaded.revision === 0 &&
+              !dirty && (
+                <button type="button" onClick={importLocal}>
+                  Import browser inventory
+                </button>
+              )}
+            <button type="button" onClick={signOut} disabled={busy}>
+              Sign out
+            </button>
+          </div>
+        </details>
       </section>
       {loaded && (
         <fieldset className="account-app" disabled={busy}>
@@ -181,20 +182,21 @@ function AccountInventory({ user }: { user: User }) {
   );
 }
 
-export default function AccountApp({ skipIntro }: { skipIntro: boolean }) {
+export default function AccountApp() {
   const [user, setUser] = useState<User | null>();
-  const [browserOnly, setBrowserOnly] = useState(
-    () => new URLSearchParams(window.location.search).has("browserOnly"),
-  );
-  const [showLogin, setShowLogin] = useState(false);
+  const [creating, setCreating] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    if (browserOnly) return;
     let active = true;
-    const timeout = window.setTimeout(() => setBrowserOnly(true), 4000);
+    const timeout = window.setTimeout(() => {
+      setUser(null);
+      setMessage(
+        "Account check timed out. Check your connection and sign in again.",
+      );
+    }, 4000);
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -207,7 +209,7 @@ export default function AccountApp({ skipIntro }: { skipIntro: boolean }) {
       window.clearTimeout(timeout);
       subscription.unsubscribe();
     };
-  }, [browserOnly]);
+  }, []);
   async function authenticate(create: boolean) {
     setBusy(true);
     setMessage("");
@@ -236,87 +238,67 @@ export default function AccountApp({ skipIntro }: { skipIntro: boolean }) {
       setBusy(false);
     }
   }
-  if (browserOnly)
-    return (
-      <>
-        <section className="account-bar browser-storage" aria-label="Account storage">
-          <p><strong>Browser inventory</strong> · Saved on this browser only.</p>
-          <a href="?prototype">Check account again</a>
-        </section>
-        <App skipIntro />
-      </>
-    );
-  if (user === undefined)
-    return (
-      <section className="account-bar" aria-label="Account storage">
-        <p role="status">Checking account…</p>
-        <button type="button" onClick={() => setBrowserOnly(true)}>
-          Use browser inventory
-        </button>
-      </section>
-    );
   if (user) return <AccountInventory key={user.id} user={user} />;
   return (
-    <>
-      <section className="account-bar browser-storage" aria-label="Account storage">
-        <p>
-          <strong>Browser inventory</strong> · Saved on this browser only.
-        </p>
-        <button type="button" aria-expanded={showLogin} aria-label={showLogin ? "Close sign in" : "Sign in to save across devices"} onClick={() => setShowLogin(!showLogin)}>
-          {showLogin ? "Close sign in" : "Sign in"}
-        </button>
-        {showLogin && (
+    <main className="auth-screen">
+      <div className="auth-panel">
+        <img
+          src={`${import.meta.env.BASE_URL}icons/fridge.svg`}
+          width="62"
+          height="62"
+          alt=""
+        />
+        <h1>{creating ? "Create your account" : "Sign in to My Fridge"}</h1>
+        {user === undefined ? (
+          <p role="status">Checking account…</p>
+        ) : (
           <form
             className="account-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void authenticate(false);
+            onSubmit={(event) => {
+              event.preventDefault();
+              void authenticate(creating);
             }}
           >
-            <p>
-              Account storage is currently a project owner pilot. Public
-              visitors can use browser inventory. Your inventory account is separate
-              from your Supabase dashboard account. Create an inventory account here
-              the first time.
-            </p>
             <label>
               Email
               <input
                 type="email"
-                autoComplete="email"
                 required
+                autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(event) => setEmail(event.target.value)}
               />
             </label>
             <label>
               Password
               <input
                 type="password"
-                autoComplete="current-password"
-                minLength={8}
                 required
+                minLength={creating ? 8 : undefined}
+                autoComplete={creating ? "new-password" : "current-password"}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(event) => setPassword(event.target.value)}
               />
             </label>
-            <div className="account-actions">
-              <button disabled={busy} type="submit">
-                {busy ? "Please wait…" : "Sign in"}
-              </button>
-              <button
-                disabled={busy || !email || password.length < 8}
-                type="button"
-                onClick={() => void authenticate(true)}
-              >
-                Create account
-              </button>
-            </div>
-            <p role="status">{message}</p>
+            {message && <p role="status">{message}</p>}
+            <button className="primary-button" disabled={busy}>
+              {busy ? "Please wait…" : creating ? "Create account" : "Sign in"}
+            </button>
+            <button
+              className="text-button"
+              disabled={busy}
+              type="button"
+              onClick={() => {
+                setCreating(!creating);
+                setPassword("");
+                setMessage("");
+              }}
+            >
+              {creating ? "Already registered? Sign in" : "Create an account"}
+            </button>
           </form>
         )}
-      </section>
-      <App skipIntro={skipIntro} />
-    </>
+      </div>
+    </main>
   );
 }
