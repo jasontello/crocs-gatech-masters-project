@@ -1,4 +1,3 @@
-import { BottomNavigation } from "../../components/BottomNavigation";
 import { FoodIcon } from "../../components/FoodIcon";
 import { ScreenLayout } from "../../components/ScreenLayout";
 import { ChevronRight, ScanBarcode } from "lucide-react";
@@ -9,9 +8,7 @@ interface HomeScreenProps {
   items: InventoryItem[];
   notice?: string;
   onScan: () => void;
-  onOpenFridge: () => void;
   onOpenItem: (id: string) => void;
-  onSettings: () => void;
 }
 
 const expirationRank = (item: InventoryItem) => {
@@ -30,9 +27,7 @@ export function HomeScreen({
   items,
   notice,
   onScan,
-  onOpenFridge,
   onOpenItem,
-  onSettings,
 }: HomeScreenProps) {
   const expiringCount = items.filter(isExpiringSoon).length;
   const useFirst = [...items]
@@ -122,13 +117,6 @@ export function HomeScreen({
 
       <p className="project-context">Refrigerator Inventory<br />Research demo with sample groceries and simulated recognition.</p>
 
-      <BottomNavigation
-        activeSection="home"
-        onHome={() => undefined}
-        onInventory={onOpenFridge}
-        onScan={onScan}
-        onSettings={onSettings}
-      />
     </ScreenLayout>
   );
 }

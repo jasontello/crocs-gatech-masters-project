@@ -1,6 +1,5 @@
 import { ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
-import { BottomNavigation } from "../../components/BottomNavigation";
 import { FoodIcon } from "../../components/FoodIcon";
 import { ScreenLayout } from "../../components/ScreenLayout";
 import type { InventoryItem } from "../../types/inventory";
@@ -9,9 +8,7 @@ import { getExpirationSummary } from "./expiration";
 interface InventoryScreenProps {
   items: InventoryItem[];
   notice?: string;
-  onHome: () => void;
   onScan: () => void;
-  onSettings: () => void;
   onOpenItem: (id: string) => void;
   onUndo?: () => void;
 }
@@ -55,9 +52,7 @@ const dateSource = (item: InventoryItem) => {
 export function InventoryScreen({
   items,
   notice,
-  onHome,
   onScan,
-  onSettings,
   onOpenItem,
   onUndo,
 }: InventoryScreenProps) {
@@ -196,13 +191,6 @@ export function InventoryScreen({
         </aside>
       </div>
 
-      <BottomNavigation
-        activeSection="fridge"
-        onHome={onHome}
-        onInventory={() => undefined}
-        onScan={onScan}
-        onSettings={onSettings}
-      />
     </ScreenLayout>
   );
 }

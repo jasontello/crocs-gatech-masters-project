@@ -1,14 +1,10 @@
 import type { ReactNode } from "react";
-import { BottomNavigation } from "../../components/BottomNavigation";
 import { ScreenLayout } from "../../components/ScreenLayout";
 import type { CameraPermissionState } from "../scanning/ScannerSessionScreen";
 
 interface SettingsScreenProps {
   cameraPermission: CameraPermissionState;
   accountSettings?: ReactNode;
-  onHome: () => void;
-  onInventory: () => void;
-  onScan: () => void;
   onResetCameraPermission: () => void;
 }
 
@@ -21,9 +17,6 @@ const permissionLabel = (permission: CameraPermissionState) => {
 export function SettingsScreen({
   accountSettings,
   cameraPermission,
-  onHome,
-  onInventory,
-  onScan,
   onResetCameraPermission,
 }: SettingsScreenProps) {
   return (
@@ -82,13 +75,6 @@ export function SettingsScreen({
         </button>
       </div>
 
-      <BottomNavigation
-        activeSection="settings"
-        onHome={onHome}
-        onInventory={onInventory}
-        onScan={onScan}
-        onSettings={() => undefined}
-      />
     </ScreenLayout>
   );
 }

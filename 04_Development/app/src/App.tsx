@@ -32,7 +32,7 @@ import {
   toDateInput,
 } from "./services/prototypeData";
 import type { InventoryItem, ItemInput } from "./types/inventory";
-import type { PrimarySection } from "./components/BottomNavigation";
+import { BottomNavigation, type PrimarySection } from "./components/BottomNavigation";
 
 type View =
   | "home"
@@ -400,6 +400,8 @@ export default function App({
           ? "settings"
           : "scan";
 
+  const showTabBar = ["home", "fridge", "scanner", "settings"].includes(view);
+
   const renderView = () => {
     if (view === "home") {
       return (
@@ -407,9 +409,7 @@ export default function App({
           items={visibleItems}
           notice={notice}
           onScan={startScanner}
-          onOpenFridge={() => goToFridge()}
           onOpenItem={openItem}
-          onSettings={() => setView("settings")}
         />
       );
     }
@@ -419,9 +419,7 @@ export default function App({
         <InventoryScreen
           items={visibleItems}
           notice={notice}
-          onHome={() => goHome()}
           onScan={startScanner}
-          onSettings={() => setView("settings")}
           onOpenItem={openItem}
           onUndo={removedItem ? undoRemoval : undefined}
         />
@@ -449,9 +447,6 @@ export default function App({
             setView("photo");
           }}
           onCameraPermissionChange={updateCameraPermission}
-          onHome={() => goHome()}
-          onInventory={() => goToFridge()}
-          onSettings={() => setView("settings")}
         />
       );
     }
@@ -535,9 +530,6 @@ export default function App({
         <SettingsScreen
           accountSettings={accountSettings}
           cameraPermission={cameraPermission}
-          onHome={() => goHome()}
-          onInventory={() => goToFridge()}
-          onScan={startScanner}
           onResetCameraPermission={() => updateCameraPermission("prompt")}
         />
       );
@@ -600,7 +592,7 @@ export default function App({
         onScan={startScanner}
         onSettings={() => setView("settings")}
       />
-      <div className="prototype-content">
+      <div className="prototype-content" key={view}>
         {view !== "details" &&
           view !== "edit" &&
           view !== "settings" &&
@@ -625,6 +617,15 @@ export default function App({
           )}
         {renderView()}
       </div>
+      {showTabBar && (
+        <BottomNavigation
+          activeSection={activeSection}
+          onHome={() => { if (view !== "home") goHome(); }}
+          onInventory={() => { if (view !== "fridge") goToFridge(); }}
+          onScan={() => { if (view !== "scanner") startScanner(); }}
+          onSettings={() => setView("settings")}
+        />
+      )}
     </div>
   );
 }

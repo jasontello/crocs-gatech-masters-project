@@ -1,6 +1,5 @@
 import { BarcodeLookup } from "./BarcodeLookup";
 import { useEffect, useRef, useState } from "react";
-import { BottomNavigation } from "../../components/BottomNavigation";
 import { ScreenLayout } from "../../components/ScreenLayout";
 import { FoodIcon } from "../../components/FoodIcon";
 import type { InventoryItem, ItemInput } from "../../types/inventory";
@@ -19,9 +18,6 @@ interface ScannerSessionScreenProps {
   onFoodDetected: () => void;
   onPhotoLab: () => void;
   onCameraPermissionChange: (permission: CameraPermissionState) => void;
-  onHome: () => void;
-  onInventory: () => void;
-  onSettings: () => void;
 }
 
 export type CameraPermissionState = "prompt" | "granted" | "denied";
@@ -63,9 +59,6 @@ export function ScannerSessionScreen({
   onFoodDetected,
   onPhotoLab,
   onCameraPermissionChange,
-  onHome,
-  onInventory,
-  onSettings,
 }: ScannerSessionScreenProps) {
   const [cameraExpanded, setCameraExpanded] = useState(false);
   const [isDetecting, setIsDetecting] = useState(false);
@@ -754,13 +747,6 @@ export function ScannerSessionScreen({
         </section>
       ) : null}
 
-      <BottomNavigation
-        activeSection="scan"
-        onHome={onHome}
-        onInventory={onInventory}
-        onScan={() => undefined}
-        onSettings={onSettings}
-      />
     </ScreenLayout>
   );
 }

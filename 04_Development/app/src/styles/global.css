@@ -116,8 +116,7 @@ textarea:focus-visible {
   outline: none;
 }
 
-.app-shell:has(.bottom-navigation) {
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+.prototype-frame:has(> .bottom-navigation) .app-shell {
   animation: none;
 }
 
@@ -568,20 +567,14 @@ textarea:focus-visible {
 }
 
 .bottom-navigation {
-  position: fixed;
-  z-index: 30;
-  bottom: 0;
-  left: 50%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
-  width: min(100vw, 420px);
-  margin: 0;
+  width: min(100%, 420px);
+  margin: 0 auto;
   padding: 9px 10px calc(12px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   background: var(--paper);
-  box-shadow: none;
-  transform: translateX(-50%);
 }
 
 .bottom-navigation button {
@@ -2674,6 +2667,34 @@ body:has(.camera-permission-dialog) {
   }
 }
 
+@media (max-width: 959px) {
+  html:has(.prototype-frame > .bottom-navigation),
+  body:has(.prototype-frame > .bottom-navigation) {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .prototype-frame:has(> .bottom-navigation) {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .prototype-frame:has(> .bottom-navigation) > .prototype-content {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .prototype-frame:has(> .bottom-navigation) .app-shell {
+    min-height: auto;
+    padding-bottom: 24px;
+  }
+}
+
 @media (min-width: 960px) {
   body:has(.prototype-frame),
   body:has(.intro-screen) {
@@ -2796,8 +2817,7 @@ body:has(.camera-permission-dialog) {
     text-underline-offset: 3px;
   }
 
-  .app-shell,
-  .app-shell:has(.bottom-navigation) {
+  .app-shell {
     width: min(100%, 1180px);
     min-height: 100dvh;
     margin: 0 auto;
