@@ -62,7 +62,8 @@ for (const width of [390, 1440]) {
     await expect(
       page.getByRole("button", { name: /R08 photo apples/ }),
     ).toBeVisible();
-    await page.getByRole("button", {name:"Save to account"}).click();
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("button", { name: "Save to account" }).click();
     await expect(page.getByText(/Saved to your account/)).toBeVisible();
     await page.reload();
     await page.getByRole("button", { name: "My Fridge", exact: true }).click();

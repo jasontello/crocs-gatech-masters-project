@@ -756,7 +756,6 @@ export function ScannerSessionScreen({
 
       <BottomNavigation
         activeSection="scan"
-        autoHide={false}
         onHome={onHome}
         onInventory={onInventory}
         onScan={() => undefined}

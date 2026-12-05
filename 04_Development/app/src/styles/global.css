@@ -582,12 +582,6 @@ textarea:focus-visible {
   background: var(--paper);
   box-shadow: none;
   transform: translateX(-50%);
-  transition: transform 180ms ease-out;
-}
-
-.bottom-navigation-hidden {
-  pointer-events: none;
-  transform: translate(-50%, calc(100% + 2px));
 }
 
 .bottom-navigation button {

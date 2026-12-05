@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { InventorySnapshot } from "./services/cloudInventory";
 import { FridgePicker } from "./components/FridgePicker";
 import {
@@ -58,6 +58,7 @@ interface InitialInventory {
 
 interface AppProps {
   skipIntro?: boolean;
+  accountSettings?: ReactNode;
   initialData?: InventorySnapshot;
   onInventoryChange?: (snapshot: InventorySnapshot) => void;
 }
@@ -107,6 +108,7 @@ const loadCameraPermission = (): CameraPermissionState => {
 
 export default function App({
   skipIntro = false,
+  accountSettings,
   initialData,
   onInventoryChange,
 }: AppProps) {
@@ -531,7 +533,7 @@ export default function App({
     if (view === "settings") {
       return (
         <SettingsScreen
-          cloudStorage={!!initialData}
+          accountSettings={accountSettings}
           cameraPermission={cameraPermission}
           onHome={() => goHome()}
           onInventory={() => goToFridge()}

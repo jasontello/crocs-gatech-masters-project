@@ -75,7 +75,7 @@ export function DesktopNavigation({
       </nav>
 
       <div className="desktop-sidebar-footer">
-        <p>{cloudStorage ? "Research prototype. Use Save to account to store changes." : "Research prototype. Inventory is saved in this browser only."}</p>
+        <p>{cloudStorage ? "Research prototype. Save changes in Settings." : "Research prototype. Inventory is saved in this browser only."}</p>
         <a href={import.meta.env.BASE_URL}>About the project</a>
       </div>
     </aside>

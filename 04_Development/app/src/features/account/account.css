@@ -1,39 +1,3 @@
-.account-bar {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 16px 24px;
-  background: #fff;
-  border-bottom: 1px solid #bbb;
-  color: #171717;
-}
-.account-bar p {
-  margin: 0 0 10px;
-  overflow-wrap: anywhere;
-}
-.account-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.account-bar button {
-  padding: 10px 14px;
-  border: 1px solid #777;
-  border-radius: 6px;
-  background: #fff;
-  color: #171717;
-  cursor: pointer;
-  font: inherit;
-  min-height: 44px;
-}
-.account-bar button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-.account-bar button:focus-visible,
-.account-bar input:focus-visible {
-  outline: 3px solid #3467b1;
-  outline-offset: 3px;
-}
 .account-form {
   max-width: 480px;
   margin-top: 20px;
@@ -59,30 +23,32 @@
   border: 0;
   min-width: 0;
 }
-.account-bar [role="alert"] {
-  color: #9c2525;
-}
-
-@media (max-width: 959px) {
-  .browser-storage {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0 12px;
-    padding: 4px 20px;
-    background: var(--surface);
-    border-color: var(--line);
-  }
-  .browser-storage > p { margin: 0; font-size: 0.8rem; }
-  .browser-storage > button { background: transparent; border: 0; text-decoration: underline; }
-  .browser-storage .account-form { grid-column: 1 / -1; margin: 12px 0; }
-}
 .auth-screen { min-height: 100svh; display: grid; align-content: center; justify-items: center; padding: 24px; background: var(--paper); }
 .auth-panel { width: min(100%, 360px); }
 .auth-panel h1 { margin: 24px 0; font-size: clamp(1.9rem, 7vw, 2.6rem); letter-spacing: -.045em; line-height: 1.1; }
 .auth-panel input { border: 1px solid #827c73; border-radius: 10px; padding: 12px; }
 .auth-panel .primary-button { width: 100%; background: #275542; color: white; margin-top: 8px; }
 .auth-panel .text-button { display: block; min-height: 44px; margin: 8px auto; color: #275542; }
-.account-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .875rem; }
-.account-toolbar button { color: white; background: #275542; border: 0; }
-.account-options summary { padding: 12px 0; cursor: pointer; font-size: .875rem; }
+
+.account-settings {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+}
+.account-settings h2, .account-settings p { margin: 0; }
+.account-settings p { overflow-wrap: anywhere; }
+.account-settings [role="status"] { color: var(--muted); font-size: .9rem; }
+.account-settings .primary-button { margin: 8px 0; background: #275542; color: white; }
+.account-settings button:disabled { opacity: .55; }
+.account-settings button:not(.primary-button) {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.account-settings button.account-sign-out, .account-settings [role="alert"] { color: #a22b21; }

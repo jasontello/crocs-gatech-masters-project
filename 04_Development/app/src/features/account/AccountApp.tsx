@@ -83,6 +83,7 @@ function AccountInventory({ user }: { user: User }) {
       )
     )
       return;
+    setImportSnapshot(undefined);
     setLoaded(undefined);
     setError("");
     setMessage("Loading your account inventory…");
@@ -126,59 +127,54 @@ function AccountInventory({ user }: { user: User }) {
     }
   }
   const [importSnapshot, setImportSnapshot] = useState<InventorySnapshot>();
-  return (
-    <>
-      <section className="account-bar" aria-label="Account storage">
-        <div className="account-toolbar">
-          <span role="status">{dirty ? "Unsaved changes" : message}</span>
-          <button
-            type="button"
-            onClick={save}
-            disabled={!loaded || busy || (!dirty && loaded.revision > 0)}
-          >
-            {busy ? "Saving…" : "Save to account"}
-          </button>
+  if (!loaded) {
+    return (
+      <main className="auth-screen">
+        <div className="auth-panel account-settings">
+          <h1>Your fridge</h1>
+          {error ? (
+            <>
+              <p role="alert">{error}</p>
+              <button className="primary-button" type="button" onClick={refresh}>Try again</button>
+              <button className="account-sign-out" type="button" onClick={signOut}>Sign out</button>
+            </>
+          ) : <p role="status">{message}</p>}
         </div>
-        {error && <p role="alert">{error}</p>}
-        <details className="account-options">
-          <summary>Account options</summary>
-          <p>{user.email}</p>
-          <div className="account-actions">
-            <button
-              type="button"
-              onClick={() => {
-                setImportSnapshot(undefined);
-                refresh();
-              }}
-              disabled={busy}
-            >
-              Refresh from account
-            </button>
-            {loaded &&
-              !loaded.snapshot.items.length &&
-              loaded.revision === 0 &&
-              !dirty && (
-                <button type="button" onClick={importLocal}>
-                  Import browser inventory
-                </button>
-              )}
-            <button type="button" onClick={signOut} disabled={busy}>
-              Sign out
-            </button>
-          </div>
-        </details>
-      </section>
-      {loaded && (
-        <fieldset className="account-app" disabled={busy}>
-          <App
-            key={loaded.version}
-            skipIntro
-            initialData={importSnapshot ?? loaded.snapshot}
-            onInventoryChange={changed}
-          />
-        </fieldset>
+      </main>
+    );
+  }
+
+  const accountSettings = (
+    <section className="account-settings" aria-labelledby="account-title">
+      <h2 id="account-title">Account</h2>
+      <p>{user.email}</p>
+      <p role="status">{dirty ? "Unsaved changes" : message}</p>
+      {error && <p role="alert">{error}</p>}
+      <button
+        className="primary-button"
+        type="button"
+        onClick={save}
+        disabled={busy || (!dirty && loaded.revision > 0)}
+      >
+        {busy ? "Saving…" : "Save to account"}
+      </button>
+      <button type="button" onClick={refresh}>Refresh from account</button>
+      {!loaded.snapshot.items.length && loaded.revision === 0 && !dirty && (
+        <button type="button" onClick={importLocal}>Import browser inventory</button>
       )}
-    </>
+      <button className="account-sign-out" type="button" onClick={signOut}>Sign out</button>
+    </section>
+  );
+  return (
+    <fieldset className="account-app" disabled={busy}>
+      <App
+        key={loaded.version}
+        skipIntro
+        accountSettings={accountSettings}
+        initialData={importSnapshot ?? loaded.snapshot}
+        onInventoryChange={changed}
+      />
+    </fieldset>
   );
 }
 

@@ -209,14 +209,14 @@ export function LandingPage() {
                 <h3>Maintain refrigerator inventory</h3>
                 <p>
                   View items and date urgency, edit details, and mark food used or discarded.
-                  Select Save to account to keep your changes across devices.
+                  In Settings, select Save to account to keep your changes across devices.
                 </p>
               </li>
               <li>
                 <h3>Account storage pilot</h3>
                 <p>
                   Sign in with a fridge account to open your inventory.
-                  Use Save to account after editing and refresh to load those changes on another device.
+                  Use Save to account in Settings after editing and refresh to load those changes on another device.
                 </p>
               </li>
             </ol>

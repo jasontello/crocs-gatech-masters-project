@@ -47,7 +47,8 @@ beforeEach(() => {
 it("loads an empty account without copying sample groceries or replacing browser data", async () => {
   localStorage.setItem(inventoryStorageKey, '[{"id":"local-only"}]');
   render(<AccountApp />);
-  await screen.findByRole("button", { name: "Save to account" });
+  expect(screen.queryByRole("button", { name: "Save to account" })).toBeNull();
+  await userEvent.click(await screen.findByRole("button", { name: "Settings" }));
   await waitFor(() =>
     expect(
       screen.getByRole("button", { name: "Save to account" }),
@@ -70,26 +71,22 @@ it("fails closed if account loading fails and allows retry", async () => {
   render(<AccountApp />);
   await screen.findByRole("alert");
   expect(
-    screen.getByRole("button", { name: "Save to account" }),
-  ).toBeDisabled();
+    screen.queryByRole("button", { name: "Save to account" }),
+  ).toBeNull();
   expect(
     screen.queryByRole("heading", { name: "My Fridge" }),
   ).not.toBeInTheDocument();
-  await userEvent.click(screen.getByText("Account options"));
   await userEvent.click(
-    screen.getByRole("button", { name: "Refresh from account" }),
+    screen.getByRole("button", { name: "Try again" }),
   );
-  await waitFor(() =>
-    expect(
-      screen.getByRole("button", { name: "Save to account" }),
-    ).toBeEnabled(),
-  );
+  expect(await screen.findByRole("button", { name: "Settings" })).toBeEnabled();
 });
 it("preserves the draft and reports a save failure", async () => {
   vi.mocked(saveCloudInventory).mockRejectedValue(
     new Error("Another session saved changes."),
   );
   render(<AccountApp />);
+  await userEvent.click(await screen.findByRole("button", { name: "Settings" }));
   await waitFor(() =>
     expect(
       screen.getByRole("button", { name: "Save to account" }),

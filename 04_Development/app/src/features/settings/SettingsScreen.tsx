@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { BottomNavigation } from "../../components/BottomNavigation";
 import { ScreenLayout } from "../../components/ScreenLayout";
 import type { CameraPermissionState } from "../scanning/ScannerSessionScreen";
 
 interface SettingsScreenProps {
   cameraPermission: CameraPermissionState;
-  cloudStorage?: boolean;
+  accountSettings?: ReactNode;
   onHome: () => void;
   onInventory: () => void;
   onScan: () => void;
@@ -18,7 +19,7 @@ const permissionLabel = (permission: CameraPermissionState) => {
 };
 
 export function SettingsScreen({
-  cloudStorage = false,
+  accountSettings,
   cameraPermission,
   onHome,
   onInventory,
@@ -29,8 +30,8 @@ export function SettingsScreen({
     <ScreenLayout
       className="settings-screen"
       title="Settings"
-      intro="Prototype preferences and storage details."
     >
+      {accountSettings}
       <section
         className="settings-list"
         aria-label="Current prototype settings"
@@ -49,19 +50,15 @@ export function SettingsScreen({
           </div>
           <span className="setting-value">Simulated</span>
         </div>
-        <div className="setting-row">
-          <div>
-            <strong>Inventory storage</strong>
-            <span>
-              {cloudStorage
-                ? "Use Save to account above to store changes"
-                : "Saved only in this browser"}
-            </span>
+        {!accountSettings && (
+          <div className="setting-row">
+            <div>
+              <strong>Inventory storage</strong>
+              <span>Saved only in this browser</span>
+            </div>
+            <span className="setting-value">On device</span>
           </div>
-          <span className="setting-value">
-            {cloudStorage ? "Account" : "On device"}
-          </span>
-        </div>
+        )}
         <div className="setting-row">
           <div>
             <strong>Camera access</strong>
