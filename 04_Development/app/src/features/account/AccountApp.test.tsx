@@ -99,12 +99,13 @@ it("preserves the draft and reports a save failure", async () => {
   expect(screen.getByRole("button", { name: "Save to account" })).toBeEnabled();
 });
 
-it("requires sign-in if the account check never completes", async () => {
+it("keeps guest access available while waiting for a delayed account check", async () => {
   state.delaySession = true;
   vi.useFakeTimers();
   try {
     render(<AccountApp />);
     expect(screen.getByText("Checking account…")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Try as guest" })).toHaveAttribute("href", "?prototype&guest");
     await act(() => vi.advanceTimersByTimeAsync(4000));
     expect(screen.queryByRole("heading", { name: "Your fridge" })).toBeNull();
     expect(screen.getByRole("button", { name: "Sign in" })).toBeVisible();

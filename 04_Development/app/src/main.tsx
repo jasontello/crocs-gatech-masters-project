@@ -1,6 +1,6 @@
-import { StrictMode, lazy, Suspense } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-const AccountApp = lazy(() => import("./features/account/AccountApp"));
+import { Prototype } from "./features/account/Prototype";
 import { LandingPage } from "./features/landing/LandingPage";
 import "./styles/global.css";
 
@@ -9,9 +9,7 @@ const params = new URLSearchParams(window.location.search);
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {params.has("prototype") ? (
-      <Suspense fallback={<p>Loading prototype…</p>}>
-        <AccountApp />
-      </Suspense>
+      <Prototype guest={params.has("guest")} />
     ) : (
       <LandingPage />
     )}

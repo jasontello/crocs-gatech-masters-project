@@ -148,14 +148,22 @@ body:has(.landing-page) {
   white-space: nowrap;
 }
 
+.guest-hint {
+  max-width: 410px;
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .landing-button-primary {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
+  color: white;
+  background: #275542;
+  border-color: #275542;
 }
 
 .landing-button-primary:hover {
-  background: #333;
+  background: #193d2e;
 }
 
 .landing-button-secondary {

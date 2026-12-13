@@ -16,6 +16,15 @@ import {
 import { loadFridges, mainFridgeId } from "../../services/fridges";
 import "./account.css";
 
+function GuestLink() {
+  return (
+    <div className="guest-option">
+      <a className="guest-link" href="?prototype&guest">Try as guest</a>
+      <p>Sample groceries. Changes reset on reload.</p>
+    </div>
+  );
+}
+
 function AccountInventory({ user }: { user: User }) {
   const [loaded, setLoaded] = useState<{
     snapshot: InventorySnapshot;
@@ -139,6 +148,7 @@ function AccountInventory({ user }: { user: User }) {
               <button className="account-sign-out" type="button" onClick={signOut}>Sign out</button>
             </>
           ) : <p role="status">{message}</p>}
+          <GuestLink />
         </div>
       </main>
     );
@@ -294,6 +304,7 @@ export default function AccountApp() {
             </button>
           </form>
         )}
+        <GuestLink />
       </div>
     </main>
   );

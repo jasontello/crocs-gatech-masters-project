@@ -3,7 +3,7 @@ import type { PrimarySection } from "./BottomNavigation";
 
 interface DesktopNavigationProps {
   activeSection: PrimarySection;
-  cloudStorage?: boolean;
+  storage: "guest" | "account" | "browser";
   onHome: () => void;
   onInventory: () => void;
   onScan: () => void;
@@ -11,7 +11,7 @@ interface DesktopNavigationProps {
 }
 
 export function DesktopNavigation({
-  cloudStorage = false,
+  storage,
   activeSection,
   onHome,
   onInventory,
@@ -75,7 +75,11 @@ export function DesktopNavigation({
       </nav>
 
       <div className="desktop-sidebar-footer">
-        <p>{cloudStorage ? "Research prototype. Save changes in Settings." : "Research prototype. Inventory is saved in this browser only."}</p>
+        <p>{{
+          guest: "Guest mode. Changes reset on reload.",
+          account: "Research prototype. Save changes in Settings.",
+          browser: "Research prototype. Inventory is saved in this browser only.",
+        }[storage]}</p>
         <a href={import.meta.env.BASE_URL}>About the project</a>
       </div>
     </aside>

@@ -58,6 +58,7 @@ interface InitialInventory {
 
 interface AppProps {
   skipIntro?: boolean;
+  guest?: boolean;
   accountSettings?: ReactNode;
   initialData?: InventorySnapshot;
   onInventoryChange?: (snapshot: InventorySnapshot) => void;
@@ -108,6 +109,7 @@ const loadCameraPermission = (): CameraPermissionState => {
 
 export default function App({
   skipIntro = false,
+  guest = false,
   accountSettings,
   initialData,
   onInventoryChange,
@@ -143,7 +145,7 @@ export default function App({
   const [manualDraft, setManualDraft] = useState<ItemInput>();
   const [photoStart, setPhotoStart] = useState<PhotoStart>("capture");
   const [cameraPermission, setCameraPermission] =
-    useState<CameraPermissionState>(loadCameraPermission);
+    useState<CameraPermissionState>(guest ? "prompt" : loadCameraPermission);
 
   useEffect(() => {
     if (initialData) return;
@@ -169,6 +171,7 @@ export default function App({
 
   const updateCameraPermission = (permission: CameraPermissionState) => {
     setCameraPermission(permission);
+    if (guest) return;
     try {
       window.localStorage.setItem(cameraPermissionStorageKey, permission);
     } catch {
@@ -585,7 +588,8 @@ export default function App({
 
   return (
     <div className="prototype-frame">
-      <DesktopNavigation cloudStorage={!!initialData}
+      <DesktopNavigation
+        storage={guest ? "guest" : initialData ? "account" : "browser"}
         activeSection={activeSection}
         onHome={() => goHome()}
         onInventory={() => goToFridge()}

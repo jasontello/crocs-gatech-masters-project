@@ -52,3 +52,27 @@
   cursor: pointer;
 }
 .account-settings button.account-sign-out, .account-settings [role="alert"] { color: #a22b21; }
+
+.guest-option {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  text-align: center;
+}
+.guest-option p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.guest-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 999px;
+  background: #e9f0e6;
+  color: #214936;
+  font-weight: 600;
+  text-decoration: none;
+}
+.guest-link:hover { background: #dae9db; }

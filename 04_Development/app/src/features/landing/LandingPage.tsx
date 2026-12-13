@@ -68,13 +68,14 @@ export function LandingPage() {
               household food tracking easier and help reduce avoidable food waste.
             </p>
             <div className="landing-actions">
-              <a className="landing-button landing-button-primary" href={prototypeUrl}>
+              <a className="landing-button landing-button-primary" href={`${prototypeUrl}&guest`}>
+                Try as guest
+              </a>
+              <a className="landing-button landing-button-secondary" href={prototypeUrl}>
                 Launch Prototype
               </a>
-              <a className="landing-button landing-button-secondary" href={repositoryUrl}>
-                View GitHub
-              </a>
             </div>
+            <p className="guest-hint">Guest mode opens a sample fridge without an account. Changes reset on reload.</p>
           </div>
           <img
             className="landing-hero-image"
@@ -209,7 +210,7 @@ export function LandingPage() {
                 <h3>Maintain refrigerator inventory</h3>
                 <p>
                   View items and date urgency, edit details, and mark food used or discarded.
-                  In Settings, select Save to account to keep your changes across devices.
+                  Signed-in users can select Save to account in Settings to keep changes across devices.
                 </p>
               </li>
               <li>
@@ -226,7 +227,7 @@ export function LandingPage() {
             <div>
               <h2 id="stage-heading">Current Stage</h2>
               <p className="landing-status-date">
-                Updated <time dateTime="2026-11-11">November 11, 2026</time>
+                Updated <time dateTime="2026-12-13">December 13, 2026</time>
               </p>
             </div>
             <div className="landing-copy">
@@ -238,7 +239,7 @@ export function LandingPage() {
                 A wider laptop layout now provides side navigation and desktop views for inventory
                 and scanning while retaining the phone layout on smaller screens.
                 Users can create named fridges, switch between their inventories, choose a destination
-                for grocery batches, and move items between fridges. Existing items stay in Main fridge. An account storage pilot now provides private saves, explicit browser inventory import, and conflict detection. Personal account setup and device testing are the next verification step.
+                for grocery batches, and move items between fridges. Existing items stay in Main fridge. An account storage pilot now provides private saves, explicit browser inventory import, and conflict detection. Guests can try the same inventory tools without signing in.
               </p>
               <p>
                 A draft evaluation plan now defines comparison tasks and measures. The next steps
@@ -251,7 +252,7 @@ export function LandingPage() {
           <section className="landing-section landing-section-split" aria-labelledby="privacy-heading">
             <h2 id="privacy-heading">Privacy and security</h2>
             <div className="landing-copy">
-              <p>A fridge account is required. If you used the earlier browser inventory, you can import those groceries into an empty account and review them before saving.</p>
+              <p>Guest mode uses sample groceries in memory and never loads or saves account inventory. Sign in to keep a personal fridge. If you used the earlier browser inventory, you can import those groceries into an empty account and review them before saving.</p>
               <p>Your barcode photo stays on your device. When you select Look up product, Open Food Facts receives the barcode digits and can see your device's internet address. You can enter the product name manually to skip the lookup.</p>
               <p>In the account pilot, Supabase handles sign-in. Save to account sends your fridge names and grocery records to Supabase. Database access rules limit each signed-in user to their own inventory. Sign out after using a shared device.</p>
             </div>
@@ -261,7 +262,7 @@ export function LandingPage() {
             <div>
               <h2 id="limitations-heading">Current Limitations</h2>
               <p className="landing-status-date">
-                Updated <time dateTime="2026-11-11">November 11, 2026</time>
+                Updated <time dateTime="2026-12-13">December 13, 2026</time>
               </p>
             </div>
             <ul className="landing-detail-list">
@@ -270,7 +271,7 @@ export function LandingPage() {
                 printed-date reading use deterministic simulations. Typed barcode lookup requires an internet connection and catalog coverage.
               </li>
               <li>
-                Browser mode remains local. Account mode requires an internet connection and explicit Save and Refresh actions.
+                The guest fridge resets on reload. Account mode requires an internet connection and explicit Save and Refresh actions.
                 Signup email delivery is currently restricted to the project team. Shared households, automatic synchronization,
                 offline account editing, and a recovery history are not implemented. Clearing browser data removes local inventory.
               </li>
@@ -305,7 +306,7 @@ export function LandingPage() {
             <h2 id="information-heading">Project Information</h2>
             <div className="landing-project-information">
               <p><strong>Researcher:</strong> Jason Tello</p>
-              <p><a className="landing-text-link" href={repositoryUrl}>View the GitHub repository</a></p>
+              <p><a className="landing-text-link" href={repositoryUrl}>View GitHub</a></p>
             </div>
           </section>
         </div>

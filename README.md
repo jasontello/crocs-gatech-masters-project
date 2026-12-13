@@ -32,11 +32,12 @@ To what extent can camera-assisted food logging reduce the time and effort requi
 
 This repository contains a research project landing page and the functional, mobile-responsive web prototype used for Georgia Tech CS 8903 A03 Setup-A. The landing page opens at the GitHub Pages project URL, and its **Launch Prototype** link opens the existing refrigerator inventory application. The site is an installable PWA with an offline application shell. GitHub Actions runs type checking, linting, unit tests, browser accessibility checks, a production build, and Lighthouse before GitHub Pages deployment.
 
-The recognition and camera experiences remain deterministic research simulations. Full inventory infrastructure, authentication, a backend, and production image recognition are intentionally outside the Setup-A scope.
+Choose **Try as guest** for a temporary sample fridge. Reloading resets the demo. Personal inventories use Supabase authentication and explicit account saves. Barcode photos support product lookup, while visual food recognition and date suggestions use simulated examples.
 
 ## Live application
 
 - Application: <https://jasontello.github.io/crocs-gatech-masters-project/>
+- [Try as guest](https://jasontello.github.io/crocs-gatech-masters-project/?prototype&guest) (no account needed)
 - Prototype: <https://jasontello.github.io/crocs-gatech-masters-project/?prototype>
 - Source: <https://github.com/jasontello/crocs-gatech-masters-project>
 

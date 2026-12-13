@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite at `/crocs-gatech-masters-project/` for the research landing page. Select **Launch Prototype**, or open `/crocs-gatech-masters-project/?prototype` directly, to use the refrigerator inventory app. Use `npm run dev -- --host 0.0.0.0` to test from a phone on the same Wi-Fi network.
+Open the local address printed by Vite at `/crocs-gatech-masters-project/` for the research landing page. Choose **Try as guest** to explore the sample inventory without email or a password. Reload the page to reset the guest fridge. Select **Launch Prototype**, or open `/crocs-gatech-masters-project/?prototype` directly, to use the refrigerator inventory app. Use `npm run dev -- --host 0.0.0.0` to test from a phone on the same Wi-Fi network.
 
 ## Validation
 
@@ -61,14 +61,14 @@ GitHub Actions deploys a verified production build from `main` to <https://jason
 - Retain manual entry as a fallback within the batch flow
 - Add the reviewed batch to the fridge and show a brief success state
 - Mark inventory items as used or discarded, edit them, and undo removal
-- Persist inventory data in `localStorage`
+- Keep guest edits in memory and save personal inventory through Settings → Save to account
 
 ## Prototype limitations
 
-- Camera capture, barcode lookup, visual-food recognition, follow-up logic, and printed-date scanning are simulated with deterministic demo fixtures.
+- The demo uses scripted food recognition and printed dates. Barcode photo decoding runs locally and product lookup uses Open Food Facts.
 - Camera permission is also simulated; the browser's real permission prompt is not connected yet.
 - Camera uncertainty outcomes are deterministic research scenarios rather than live recognition failures.
 - Estimated use-first dates are illustrative and are not package-specific expiration dates.
 - The photo prototype does not call an AI service; its food suggestions and storage-guidance match are mocked for interaction testing.
-- There is no backend, account system, cloud synchronization, analytics, or notification service.
+- Guest mode works without Supabase. Signed-in users save and refresh their account inventory manually.
 - The interface is intentionally monochrome while the interaction flow is evaluated.
